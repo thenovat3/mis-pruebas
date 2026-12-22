@@ -1,0 +1,19 @@
+{
+  "name": "automatizacion-esencial-pruebas",
+  "version": "1.0.0",
+  "description": "Repositorio del curso Hacia la automatización de pruebas de API y UI con IA - CEDIA",
+  "private": true,
+  "scripts": {
+    "verificar": "node scripts/verificar-entorno.js",
+    "test:api": "newman run api/colecciones/restful-booker.postman_collection.json -e api/entornos/restful-booker.postman_environment.json -d api/datos/reservas.csv -r cli,htmlextra --reporter-htmlextra-export reportes/api/reporte-api.html",
+    "test:ui": "playwright test",
+    "test": "npm run test:api && npm run test:ui",
+    "reporte:ui": "playwright show-report reportes/ui"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.64.1",
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

@@ -1,0 +1,220 @@
+{
+  "info": {
+    "_postman_id": "b1f2a7c0-2a2e-4c55-9d3e-7a0c2b2a0002",
+    "name": "Tema 2 - Peticiones (solución)",
+    "description": "Solución del Manual Práctico del Tema 2: las ocho peticiones que se hacen a mano en Postman, con la dirección completa (sin entornos ni variables, que llegan en el Tema 3). Todavía no llevan pruebas automáticas.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "00 - Está en línea",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/ping",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "ping"
+          ]
+        },
+        "description": "¿Está abierto el restaurante? Responde 201 Created (error intencional; lo esperable sería 200 OK)."
+      }
+    },
+    {
+      "name": "01 - Listar reservas",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ]
+        },
+        "description": "200 OK con la lista de reservas que existen en este momento."
+      }
+    },
+    {
+      "name": "02 - Crear mi reserva",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking"
+          ]
+        },
+        "description": "Crea una reserva propia con datos inventados. Responde 200 OK (error intencional; lo esperable sería 201 Created) y el bookingid, que se usa en las peticiones 03, 05 y 06.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstname\": \"Ana\",\n  \"lastname\": \"Tester\",\n  \"totalprice\": 120,\n  \"depositpaid\": true,\n  \"bookingdates\": { \"checkin\": \"2026-12-01\", \"checkout\": \"2026-12-03\" },\n  \"additionalneeds\": \"Desayuno\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "03 - Consultar mi reserva",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/NUMERO_DE_SU_RESERVA",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "NUMERO_DE_SU_RESERVA"
+          ]
+        },
+        "description": "Cambie NUMERO_DE_SU_RESERVA por su bookingid. 200 OK con los mismos datos que envió. Después del borrado con token debe responder 404 Not Found."
+      }
+    },
+    {
+      "name": "04 - Pedir token",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/auth",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "auth"
+          ]
+        },
+        "description": "La pulsera: 200 OK con {\"token\": \"...\"}. admin / password123 son credenciales públicas de demostración.",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"password123\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "05 - Borrar sin token",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/NUMERO_DE_SU_RESERVA",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "NUMERO_DE_SU_RESERVA"
+          ]
+        },
+        "description": "Sin pulsera: 403 Forbidden. La reserva sigue existiendo."
+      }
+    },
+    {
+      "name": "06 - Borrar con token",
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token=PEGUE_SU_TOKEN"
+          }
+        ],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/booking/NUMERO_DE_SU_RESERVA",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "booking",
+            "NUMERO_DE_SU_RESERVA"
+          ]
+        },
+        "description": "Escriba su token en el encabezado Cookie (token=...). Responde 201 Created (error intencional; lo esperable sería 200 OK o 204 No Content)."
+      }
+    },
+    {
+      "name": "07 - Token con datos falsos",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "https://restful-booker.herokuapp.com/auth",
+          "protocol": "https",
+          "host": [
+            "restful-booker",
+            "herokuapp",
+            "com"
+          ],
+          "path": [
+            "auth"
+          ]
+        },
+        "description": "200 OK con «Bad credentials»: el semáforo está en verde, pero el pedido falló (lo esperable sería un 4xx, como 401).",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"username\": \"admin\",\n  \"password\": \"incorrecta\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
